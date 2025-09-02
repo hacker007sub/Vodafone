@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Discador Profissional - xDialer</title>
+  
+  <!-- Fontes e ícones -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Firebase SDK (versão compatível) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+</head>
+<body>
+  <div class="phone-interface">
+    <div class="header">
+      <span class="material-icons back-btn">arrow_back</span>
+      <span class="header-title">Discador</span>
+      <span class="logo">xDialer</span>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" class="search-input" placeholder="Buscar contatos..." />
+    </div>
+
+    <!-- Contatos -->
+    <div class="contacts-section hidden" id="contactsSection">
+      <div class="contacts-title">Contatos Sugeridos</div>
+
+      <div class="contact-item">
+        <div class="contact-avatar pai">P</div>
+        <div class="contact-details">
+          <div class="contact-name">Pai</div>
+          <div class="contact-number">Telémóvel 872031143</div>
+        </div>
+        <span class="material-icons call-icon">phone</span>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-avatar sebastiao">S</div>
+        <div class="contact-details">
+          <div class="contact-name">Sebastião</div>
+          <div class="contact-number">Telémóvel 844052659</div>
+        </div>
+        <span class="material-icons call-icon">phone</span>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-avatar yuri">Y</div>
+        <div class="contact-details">
+          <div class="contact-name">Yuri</div>
+          <div class="contact-number">Telémóvel 845534802</div>
+        </div>
+        <span class="material-icons call-icon">phone</span>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-avatar pai">P</div>
+        <div class="contact-details">
+          <div class="contact-name">Pai</div>
+          <div class="contact-number">Telémóvel 845534802</div>
+        </div>
+        <span class="material-icons call-icon">phone</span>
+      </div>
+    </div>
+
+    <!-- Discador -->
+    <div class="dialer-section" id="dialerSection">
+      <div class="dial-display" id="dialDisplay"></div>
+
+      <i class="fa-solid fa-circle-xmark clear-btn" id="clearBtn"></i>
+
+      <div class="keypad" id="keypad">
+        <button class="key" data-value="1"><span>1</span></button>
+        <button class="key" data-value="2"><span>2</span><span class="key-sub">ABC</span></button>
+        <button class="key" data-value="3"><span>3</span><span class="key-sub">DEF</span></button>
+        <button class="key" data-value="4"><span>4</span><span class="key-sub">GHI</span></button>
+        <button class="key" data-value="5"><span>5</span><span class="key-sub">JKL</span></button>
+        <button class="key" data-value="6"><span>6</span><span class="key-sub">MNO</span></button>
+        <button class="key" data-value="7"><span>7</span><span class="key-sub">PQRS</span></button>
+        <button class="key" data-value="8"><span>8</span><span class="key-sub">TUV</span></button>
+        <button class="key" data-value="9"><span>9</span><span class="key-sub">WXYZ</span></button>
+        <button class="key" data-value="*"><span>*</span></button>
+        <button class="key" data-value="0"><span>0</span><span class="key-sub">+</span></button>
+        <button class="key" data-value="#"><span>#</span></button>
+      </div>
+
+      <button class="call-btn" id="callBtn"><span class="material-icons">phone</span>&nbsp;Ligar</button>
+    </div>
+
+    <div class="bottom-nav">
+      <span class="material-icons nav-icon">home</span>
+      <span class="material-icons nav-icon active">phone</span>
+      <span class="material-icons nav-icon">person</span>
+    </div>
+  </div>
+
+  <!-- Menu de Opções da Operadora para *111# -->
+  <div class="operator-menu" id="operatorMenu">
+    <div class="menu-content">
+      <div class="menu-title">Informação da operadora</div>
+      <div class="menu-option" data-code="1"><span class="option-number">1.</span><span class="option-text">SoPraTi</span></div>
+      <div class="menu-option" data-code="2"><span class="option-number">2.</span><span class="option-text">Chamadas e SMS</span></div>
+      <div class="menu-option" data-code="3"><span class="option-number">3.</span><span class="option-text">Super Jackpot</span></div>
+      <div class="menu-option" data-code="4"><span class="option-number">4.</span><span class="option-text">ILIMITADO(Tudo Top)</span></div>
+      <div class="menu-option" data-code="5"><span class="option-number">5.</span><span class="option-text">Internet</span></div>
+      <div class="menu-option" data-code="6"><span class="option-number">6.</span><span class="option-text">M-Pesa</span></div>
+      <div class="menu-option" data-code="7"><span class="option-number">7.</span><span class="option-text">Roaming/Internacional</span></div>
+      <div class="menu-option" data-code="8"><span class="option-number">8.</span><span class="option-text">Txuna</span></div>
+      <div class="menu-option" data-code="9"><span class="option-number">9.</span><span class="option-text">Entretenimento</span></div>
+      <div class="menu-option" data-code="10"><span class="option-number">10.</span><span class="option-text">Serviços</span></div>
+      <div class="menu-option selected" data-code="11"><span class="option-number">11.</span><span class="option-text">ENG</span></div>
+      <div class="menu-buttons">
+        <button class="menu-btn cancel-btn" id="cancelMenu">Cancelar</button>
+        <button class="menu-btn send-btn" id="sendMenu">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu de Opções da Operadora para *150# -->
+  <div class="operator-menu" id="operatorMenu150">
+    <div class="menu-content">
+      <div class="menu-title">M-Pesa</div>
+      <div class="menu-option" data-code="1"><span class="option-number">1.</span><span class="option-text">Transferir Dinheiro</span></div>
+      <div class="menu-option" data-code="2"><span class="option-number">2.</span><span class="option-text">Levantar Dinheiro</span></div>
+      <div class="menu-option" data-code="3"><span class="option-number">3.</span><span class="option-text">Recargas, Voz e Dados</span></div>
+      <div class="menu-option" data-code="4"><span class="option-number">4.</span><span class="option-text">Paga Fácil</span></div>
+      <div class="menu-option" data-code="5"><span class="option-number">5.</span><span class="option-text">CREDELEC</span></div>
+      <div class="menu-option" data-code="6"><span class="option-number">6.</span><span class="option-text">Pagamentos</span></div>
+      <div class="menu-option" data-code="7"><span class="option-number">7.</span><span class="option-text">Xtique e Seguros</span></div>
+      <div class="menu-option" data-code="8"><span class="option-number">8.</span><span class="option-text">Txuna M-Pesa</span></div>
+      <div class="menu-option selected" data-code="9"><span class="option-number">9.</span><span class="option-text">Minha Conta</span></div>
+      <div class="menu-buttons">
+        <button class="menu-btn cancel-btn" id="cancelMenu150">Cancelar</button>
+        <button class="menu-btn send-btn" id="sendMenu150">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Processamento -->
+  <div class="processing-modal" id="processingModal">
+    <div class="processing-content">
+      <span class="material-icons spinning">autorenew</span>
+      <p>Processando...</p>
+    </div>
+  </div>
+
+  <!-- Modal de Método de Levantamento -->
+  <div class="withdrawal-method-modal" id="withdrawalMethodModal">
+    <div class="menu-content">
+      <div class="menu-title">Levantar Dinheiro</div>
+      <div class="menu-option" data-code="1"><span class="option-number">1.</span><span class="option-text">No Agente</span></div>
+      <div class="menu-option" data-code="2"><span class="option-number">2.</span><span class="option-text">No ATM</span></div>
+      <div class="menu-buttons">
+        <button class="menu-btn cancel-btn" id="cancelWithdrawalMethod">Cancelar</button>
+        <button class="menu-btn send-btn" id="sendWithdrawalMethod">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Código do Agente -->
+  <div class="agent-code-modal" id="agentCodeModal">
+    <div class="agent-code-content">
+      <div class="agent-code-title">Informação da operadora</div>
+      <div class="agent-code-info">Digita o código do agente</div>
+      <input type="text" class="agent-code-input" id="agentCodeInput" placeholder="Digite o código" />
+      <div class="agent-code-buttons">
+        <button class="agent-code-btn agent-code-cancel-btn" id="cancelAgentCode">Cancelar</button>
+        <button class="agent-code-btn agent-code-send-btn" id="sendAgentCode">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Valor de Levantamento -->
+  <div class="withdrawal-value-modal" id="withdrawalValueModal">
+    <div class="withdrawal-value-content">
+      <div class="withdrawal-value-title">Informação da operadora</div>
+      <div class="withdrawal-value-info">Valor de levantamento</div>
+      <input type="text" class="withdrawal-value-input" id="withdrawalValueInput" placeholder="Digite o valor" />
+      <div class="withdrawal-value-buttons">
+        <button class="withdrawal-value-btn withdrawal-value-cancel-btn" id="cancelWithdrawalValue">Cancelar</button>
+        <button class="withdrawal-value-btn withdrawal-value-send-btn" id="sendWithdrawalValue">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de PIN -->
+  <div class="pin-modal" id="pinModal">
+    <div class="pin-content">
+      <div class="pin-title">Informação da operadora</div>
+      <div class="pin-info">Digite o seu PIN</div>
+      <input type="text" class="pin-input" id="pinInput" placeholder="Digite o PIN" />
+      <div class="pin-buttons">
+        <button class="pin-btn pin-cancel-btn" id="cancelPin">Cancelar</button>
+        <button class="pin-btn pin-send-btn" id="sendPin">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmação -->
+  <div class="confirmation-modal" id="confirmationModal">
+    <div class="confirmation-content">
+      <div class="confirmation-title">Informação da operadora</div>
+      <div class="confirmation-info">Levantamento</div>
+      <div class="confirmation-message">O seu levantamento foi solicitado com sucesso!</div>
+      <button class="confirmation-button" id="okButton">OK</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
